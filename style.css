@@ -1,0 +1,308 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: white;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.tagline {
+    color: #b8b8c8;
+    font-size: 14px;
+}
+
+.tagline span {
+    color: white;
+}
+
+
+/* MAIN */
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 70px 20px 55px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        90deg,
+        #9b5cff,
+        #ff69b4,
+        #4de8ff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #c8c8d2;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    align-items: center;
+
+    width: 90%;
+    max-width: 620px;
+
+    margin: 35px auto 0;
+
+    padding: 15px 20px;
+
+    background: rgba(10,10,20,0.75);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    border-radius: 12px;
+}
+
+.search-box span {
+    font-size: 22px;
+    margin-right: 12px;
+}
+
+.search-box input {
+    flex: 1;
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 16px;
+}
+
+.search-box input::placeholder {
+    color: #9999a8;
+}
+
+/* CARDS */
+
+.categories {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    padding-bottom: 60px;
+}
+
+.card {
+    display: block;
+
+    min-height: 170px;
+
+    padding: 25px;
+
+    border-radius: 16px;
+
+    background: rgba(12,12,28,0.78);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    color: white;
+
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    background: rgba(25,25,50,0.95);
+
+    border-color: rgba(255,255,255,0.3);
+}
+
+.icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: #b8b8c5;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+
+    padding: 22px;
+
+    border-top: 1px solid rgba(255,255,255,0.12);
+
+    color: #a7a7b5;
+
+    font-size: 14px;
+}
+
+footer strong {
+    color: white;
+}
+
+
+/* TABLET */
+
+@media (max-width: 850px) {
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+
+    header {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+}
+.card {
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.tool-area {
+    max-width: 700px;
+    margin: 10px auto 60px;
+    padding: 30px;
+    background: rgba(12, 12, 28, 0.85);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.tool-area h2 {
+    margin-bottom: 15px;
+}
+
+.tool-area p {
+    color: #b8b8c5;
+}
+
+.tool-area input,
+.tool-area textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    background: #11111f;
+    color: white;
+    outline: none;
+    font-size: 16px;
+}
+
+.tool-area textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.tool-area button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #7c5cff;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.tool-area button:hover {
+    opacity: 0.85;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    color: white;
+    line-height: 1.6;
+}

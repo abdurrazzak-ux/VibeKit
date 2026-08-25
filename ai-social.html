@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Social - VibeKit</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #071a45, #0645b5, #111d55);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 55px 20px 25px;
+        }
+
+        header h1 {
+            font-size: 58px;
+            margin-bottom: 15px;
+        }
+
+        header h1 span {
+            color: #ff5ccf;
+        }
+
+        header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto 70px;
+        }
+
+        .input-box {
+            background: #111827;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            margin-bottom: 30px;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 16px;
+            border: 1px solid #475569;
+            border-radius: 12px;
+            background: #0f172a;
+            color: white;
+            font-size: 16px;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #60a5fa;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        button {
+            border: none;
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            background: #3b82f6;
+        }
+
+        .tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px;
+            padding: 28px;
+            min-height: 190px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        /* RESULTS */
+
+        .results {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .result-card {
+            background: #020617;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .result-header h2 {
+            font-size: 22px;
+        }
+
+        .copy-btn {
+            background: #16a34a;
+            padding: 10px 16px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover {
+            background: #22c55e;
+        }
+
+        .result-text {
+            white-space: pre-wrap;
+            color: #e2e8f0;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .loading {
+            text-align: center;
+            background: #020617;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid #334155;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .error {
+            background: #450a0a;
+            color: #fecaca;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 800px) {
+
+            .tools {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 42px;
+            }
+
+            .result-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .copy-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI <span>Social</span></h1>
+
+    <p>
+        Create captions, hashtags and social media ideas easily.
+    </p>
+</header>
+
+
+<main class="container">
+
+    <div class="input-box">
+
+        <label for="topic">
+            What do you want to create?
+        </label>
+
+        <textarea
+            id="topic"
+            placeholder="Example: New product launch, cricket post, motivational post..."
+        ></textarea>
+
+        <div class="buttons">
+
+            <button onclick="generateAll()">
+                ✨ Generate All
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <section class="tools">
+
+        <div class="card">
+
+            <div class="icon">✨</div>
+
+            <h2>Caption Generator</h2>
+
+            <p>
+                Create engaging captions for your social media posts.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">#️⃣</div>
+
+            <h2>Hashtag Generator</h2>
+
+            <p>
+                Generate useful hashtags based on your topic.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">💡</div>
+
+            <h2>Post Ideas</h2>
+
+            <p>
+                Get creative ideas for your next social media post.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <div class="loading" id="loading">
+
+        🤖 AI is generating your caption, hashtags and post ideas...
+
+    </div>
+
+
+    <div class="error" id="error">
+
+        Something went wrong. Please try again.
+
+    </div>
+
+
+    <section class="results" id="results">
+
+
+        <!-- CAPTION -->
+
+        <div class="result-card">
+
+            <div class="result-header">
+
+                <h2>✨ Generated Caption</h2>
+
+                <button
+                    class="copy-btn"
+                    onclick="copyResult('captionText', this)"
+                >
+                    📋 Copy
+                </button>
+
+            </div>
+
+            <div
+                class="result-text"
+                id="captionText"
+            ></div>
+
+        </div>
+
+
+        <!-- HASHTAGS -->
+
+        <div class="result-card">
+
+            <div class="result-header">
+
+                <h2>#️⃣ Generated Hashtags</h2>
+
+                <button
+                    class="copy-btn"
+                    onclick="copyResult('hashtagText', this)"
+                >
+                    📋 Copy
+                </button>
+
+            </div>
+
+            <div
+                class="result-text"
+                id="hashtagText"
+            ></div>
+
+        </div>
+
+
+        <!-- POST IDEAS -->
+
+        <div class="result-card">
+
+            <div class="result-header">
+
+                <h2>💡 Post Ideas</h2>
+
+                <button
+                    class="copy-btn"
+                    onclick="copyResult('ideasText', this)"
+                >
+                    📋 Copy
+                </button>
+
+            </div>
+
+            <div
+                class="result-text"
+                id="ideasText"
+            ></div>
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    Built by Abdur Razzak · 2026
+
+</footer>
+
+<script>
+
+function generateAll() {
+
+    const topic = document.getElementById("topic").value.trim();
+
+    const loading = document.getElementById("loading");
+    const results = document.getElementById("results");
+    const error = document.getElementById("error");
+
+    if (!topic) {
+        alert("Please enter a topic first.");
+        return;
+    }
+
+    loading.style.display = "block";
+    results.style.display = "none";
+    error.style.display = "none";
+
+    // Small delay so the loading message is visible
+    setTimeout(() => {
+
+        // =========================
+        // CAPTION
+        // =========================
+
+        const caption =
+`🚀 ${topic}
+
+Discover something new, useful and exciting about ${topic}.
+
+Keep learning, keep improving and keep moving forward. 🔥
+
+What do you think about ${topic}? Let us know in the comments! 👇`;
+
+
+        // =========================
+        // HASHTAGS
+        // =========================
+
+        const words = topic
+            .toLowerCase()
+            .replace(/[^a-z0-9 ]/g, "")
+            .split(/\s+/)
+            .filter(word => word.length > 2)
+            .slice(0, 8);
+
+        const hashtags = [
+            "#SocialMedia",
+            "#ContentCreator",
+            "#Trending",
+            "#VibeKit"
+        ];
+
+        words.forEach(word => {
+            hashtags.push("#" + word);
+        });
+
+
+        // =========================
+        // POST IDEAS
+        // =========================
+
+        const ideas =
+`💡 Post Ideas for: ${topic}
+
+1. 📸 Behind the Scenes
+Show how your ${topic} idea, product or project was created.
+
+2. 🎯 Quick Tips
+Share 3 useful tips related to ${topic}.
+
+3. 🔥 Common Mistakes
+Explain common mistakes people should avoid when dealing with ${topic}.
+
+4. 📊 Before vs After
+Show the difference before and after using your ${topic} solution.
+
+5. ❓ Question Post
+Ask your audience an interesting question about ${topic}.
+
+6. 🎥 Short Video
+Create a short Reel/Short explaining ${topic} in a simple way.`;
+
+
+        // =========================
+        // SHOW RESULTS
+        // =========================
+
+        document.getElementById("captionText").textContent =
+            caption;
+
+        document.getElementById("hashtagText").textContent =
+            hashtags.join(" ");
+
+        document.getElementById("ideasText").textContent =
+            ideas;
+
+
+        loading.style.display = "none";
+        results.style.display = "block";
+
+
+        results.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }, 500);
+
+}
+
+
+// =========================
+// COPY BUTTON
+// =========================
+
+async function copyResult(elementId, button) {
+
+    const text =
+        document.getElementById(elementId).textContent;
+
+    if (!text) {
+        return;
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        const oldText = button.textContent;
+
+        button.textContent = "✅ Copied!";
+
+        setTimeout(() => {
+            button.textContent = oldText;
+        }, 1500);
+
+    } catch (err) {
+
+        alert("Copy failed. Please select and copy manually.");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

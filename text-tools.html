@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Text Tools - VibeKit</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #071a45, #0645b5, #111d55);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 25px;
+        }
+
+        header h1 {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        header h1 span {
+            color: #60a5fa;
+        }
+
+        header p {
+            font-size: 18px;
+            color: #cbd5e1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto 70px;
+        }
+
+        .tool-box {
+            background: #111827;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 280px;
+            padding: 18px;
+            border: 1px solid #475569;
+            border-radius: 12px;
+            background: #020617;
+            color: white;
+            font-size: 16px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #60a5fa;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .stat {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 10px 15px;
+            border-radius: 9px;
+            color: #cbd5e1;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 19px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            background: #2563eb;
+        }
+
+        button:hover {
+            background: #3b82f6;
+        }
+
+        .purple {
+            background: #7c3aed;
+        }
+
+        .purple:hover {
+            background: #8b5cf6;
+        }
+
+        .pink {
+            background: #db2777;
+        }
+
+        .pink:hover {
+            background: #ec4899;
+        }
+
+        .green {
+            background: #16a34a;
+        }
+
+        .green:hover {
+            background: #22c55e;
+        }
+
+        .orange {
+            background: #ea580c;
+        }
+
+        .orange:hover {
+            background: #f97316;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            background: #020617;
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .result h2 {
+            margin-bottom: 12px;
+        }
+
+        .result-text {
+            white-space: pre-wrap;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 700px) {
+
+            header h1 {
+                font-size: 38px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>📝 Text <span>Tools</span></h1>
+
+    <p>
+        Clean, transform and analyze your text easily.
+    </p>
+
+</header>
+
+
+<main class="container">
+
+    <div class="tool-box">
+
+        <label for="textInput">
+            Enter your text
+        </label>
+
+        <textarea
+            id="textInput"
+            placeholder="Type or paste your text here..."
+        ></textarea>
+
+
+        <div class="stats">
+
+            <div class="stat">
+                Characters:
+                <strong id="characters">0</strong>
+            </div>
+
+            <div class="stat">
+                Words:
+                <strong id="words">0</strong>
+            </div>
+
+            <div class="stat">
+                Lines:
+                <strong id="lines">0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button onclick="upperCaseText()">
+                🔠 UPPERCASE
+            </button>
+
+            <button
+                class="purple"
+                onclick="lowerCaseText()"
+            >
+                🔡 lowercase
+            </button>
+
+            <button
+                class="pink"
+                onclick="capitalizeText()"
+            >
+                ✨ Capitalize
+            </button>
+
+            <button
+                class="orange"
+                onclick="removeExtraSpaces()"
+            >
+                🧹 Clean Spaces
+            </button>
+
+            <button
+                class="green"
+                onclick="copyText()"
+            >
+                📋 Copy
+            </button>
+
+            <button onclick="clearText()">
+                🗑️ Clear
+            </button>
+
+        </div>
+
+
+        <div class="result" id="result">
+
+            <h2>📊 Text Analysis</h2>
+
+            <div
+                class="result-text"
+                id="resultText"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <a href="index.html" class="back">
+        ← Back to VibeKit
+    </a>
+
+</main>
+
+
+<footer>
+    Built by <strong>Abdur Razzak</strong> · 2026
+</footer>
+
+
+<script>
+
+const textInput =
+    document.getElementById("textInput");
+
+
+/* LIVE COUNTER */
+
+textInput.addEventListener("input", updateStats);
+
+
+function updateStats() {
+
+    const text =
+        textInput.value;
+
+
+    document.getElementById("characters").textContent =
+        text.length;
+
+
+    const wordList =
+        text.trim()
+            ? text.trim().split(/\s+/)
+            : [];
+
+
+    document.getElementById("words").textContent =
+        wordList.length;
+
+
+    document.getElementById("lines").textContent =
+        text
+            ? text.split("\n").length
+            : 0;
+
+}
+
+
+/* UPPERCASE */
+
+function upperCaseText() {
+
+    textInput.value =
+        textInput.value.toUpperCase();
+
+    updateStats();
+
+}
+
+
+/* LOWERCASE */
+
+function lowerCaseText() {
+
+    textInput.value =
+        textInput.value.toLowerCase();
+
+    updateStats();
+
+}
+
+
+/* CAPITALIZE */
+
+function capitalizeText() {
+
+    textInput.value =
+        textInput.value
+            .toLowerCase()
+            .replace(/\b\w/g, char => char.toUpperCase());
+
+    updateStats();
+
+}
+
+
+/* REMOVE EXTRA SPACES */
+
+function removeExtraSpaces() {
+
+    textInput.value =
+        textInput.value
+            .replace(/[ \t]+/g, " ")
+            .replace(/\n\s+/g, "\n")
+            .trim();
+
+    updateStats();
+
+}
+
+
+/* COPY */
+
+async function copyText() {
+
+    const text =
+        textInput.value;
+
+    if (!text) {
+
+        alert("There is no text to copy.");
+
+        return;
+
+    }
+
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        alert("✅ Text copied!");
+
+    }
+
+    catch {
+
+        alert(
+            "Copy failed. Please select and copy manually."
+        );
+
+    }
+
+}
+
+
+/* CLEAR */
+
+function clearText() {
+
+    textInput.value = "";
+
+    updateStats();
+
+    document.getElementById("result").style.display =
+        "none";
+
+}
+
+</script>
+
+</body>
+
+</html>

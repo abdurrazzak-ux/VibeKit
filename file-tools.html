@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>File Tools - VibeKit</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #071a45,
+                #0645b5,
+                #111d55
+            );
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 25px;
+        }
+
+        header h1 {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        header h1 span {
+            color: #60a5fa;
+        }
+
+        header p {
+            font-size: 18px;
+            color: #cbd5e1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto 70px;
+        }
+
+        .tool-box {
+            background: #111827;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        /* =========================
+           TOOL SECTIONS
+        ========================= */
+
+        .section {
+            background: #020617;
+            border: 1px solid #334155;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           PDF MERGE
+        ========================= */
+
+        .add-pdf {
+            display: inline-block;
+            background: #2563eb;
+            padding: 14px 20px;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-pdf:hover {
+            background: #3b82f6;
+        }
+
+        #pdfInput {
+            display: none;
+        }
+
+        .pdf-list {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .pdf-count {
+            color: #93c5fd;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .pdf-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #111827;
+            border: 1px solid #334155;
+            padding: 12px 15px;
+            border-radius: 9px;
+            margin-bottom: 8px;
+        }
+
+        .pdf-name {
+            word-break: break-word;
+        }
+
+        .remove-pdf {
+            background: #dc2626;
+            padding: 7px 11px;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .remove-pdf:hover {
+            background: #ef4444;
+        }
+
+        /* =========================
+           PDF TO TEXT
+        ========================= */
+
+        .pdf-text-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #475569;
+            border-radius: 12px;
+            background: #0f172a;
+            color: white;
+            cursor: pointer;
+        }
+
+        .pdf-text-input:hover {
+            border-color: #60a5fa;
+        }
+
+        #pdfTextResult {
+            display: none;
+            margin-top: 20px;
+        }
+
+        #extractedText {
+            width: 100%;
+            min-height: 300px;
+            padding: 18px;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-size: 15px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+        }
+
+        .page-status {
+            color: #93c5fd;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           GENERAL FILE
+        ========================= */
+
+        .upload-area {
+            border: 2px dashed #475569;
+            border-radius: 15px;
+            padding: 45px 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #60a5fa;
+            background: rgba(96,165,250,0.05);
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .upload-area h2 {
+            margin-bottom: 8px;
+        }
+
+        .upload-area p {
+            color: #94a3b8;
+        }
+
+        /* =========================
+           FILE INFORMATION
+        ========================= */
+
+        .file-info {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-card {
+            background: #020617;
+            border: 1px solid #334155;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .info-card span {
+            display: block;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+
+        .info-card strong {
+            word-break: break-word;
+        }
+
+        /* =========================
+           PREVIEW
+        ========================= */
+
+        .preview {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .preview-box {
+            background: #020617;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 18px;
+            max-height: 350px;
+            overflow: auto;
+        }
+
+        #textPreview {
+            white-space: pre-wrap;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            background: #2563eb;
+        }
+
+        button:hover {
+            background: #3b82f6;
+        }
+
+        .green {
+            background: #16a34a;
+        }
+
+        .green:hover {
+            background: #22c55e;
+        }
+
+        .purple {
+            background: #7c3aed;
+        }
+
+        .purple:hover {
+            background: #8b5cf6;
+        }
+
+        .red {
+            background: #dc2626;
+        }
+
+        .red:hover {
+            background: #ef4444;
+        }
+
+        /* =========================
+           RESULT
+        ========================= */
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            background: #020617;
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .result p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           BACK
+        ========================= */
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #cbd5e1;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            header h1 {
+                font-size: 38px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .pdf-item {
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>
+        📄 File <span>Tools</span>
+    </h1>
+
+    <p>
+        Manage, merge and extract text from your files.
+    </p>
+
+</header>
+
+
+<main class="container">
+
+
+<div class="tool-box">
+
+
+    <!-- =================================================
+         MERGE PDF
+    ================================================== -->
+
+    <section class="section">
+
+        <h2>
+            📎 Merge PDF
+        </h2>
+
+        <p class="section-description">
+            Add multiple PDF files one by one and combine
+            them into a single PDF.
+        </p>
+
+
+        <label
+            for="pdfInput"
+            class="add-pdf"
+        >
+            ➕ Add PDF
+        </label>
+
+
+        <input
+            type="file"
+            id="pdfInput"
+            accept="application/pdf"
+        >
+
+
+        <div
+            class="pdf-list"
+            id="pdfList"
+        ></div>
+
+
+        <div class="buttons">
+
+            <button
+                class="green"
+                onclick="mergePDFs()"
+            >
+                📎 Merge PDFs
+            </button>
+
+
+            <button
+                class="red"
+                onclick="clearPDFs()"
+            >
+                🗑️ Clear All
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         PDF TO TEXT
+    ================================================== -->
+
+    <section class="section">
+
+        <h2>
+            📝 PDF → Text
+        </h2>
+
+        <p class="section-description">
+            Upload a PDF and extract its selectable text
+            directly in your browser.
+        </p>
+
+
+        <input
+            type="file"
+            id="pdfTextInput"
+            class="pdf-text-input"
+            accept="application/pdf"
+        >
+
+
+        <div
+            id="pdfTextResult"
+        >
+
+            <div
+                class="page-status"
+                id="pageStatus"
+            ></div>
+
+
+            <textarea
+                id="extractedText"
+                readonly
+                placeholder="Extracted text will appear here..."
+            ></textarea>
+
+
+            <div class="buttons">
+
+                <button
+                    class="green"
+                    onclick="copyExtractedText()"
+                >
+                    📋 Copy Text
+                </button>
+
+
+                <button
+                    class="purple"
+                    onclick="downloadText()"
+                >
+                    📥 Download TXT
+                </button>
+
+
+                <button
+                    class="red"
+                    onclick="clearPDFText()"
+                >
+                    🗑️ Clear
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         GENERAL FILE
+    ================================================== -->
+
+    <section class="section">
+
+        <label class="upload-area">
+
+            <input
+                type="file"
+                id="fileInput"
+            >
+
+
+            <div class="upload-icon">
+                📁
+            </div>
+
+
+            <h2>
+                Choose a File
+            </h2>
+
+
+            <p>
+                Inspect and preview your everyday files.
+            </p>
+
+        </label>
+
+
+        <!-- FILE INFORMATION -->
+
+        <section
+            class="file-info"
+            id="fileInfo"
+        >
+
+            <h2>
+                📋 File Information
+            </h2>
+
+            <br>
+
+
+            <div class="info-grid">
+
+
+                <div class="info-card">
+
+                    <span>
+                        File Name
+                    </span>
+
+                    <strong
+                        id="fileName"
+                    >
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>
+                        File Type
+                    </span>
+
+                    <strong
+                        id="fileType"
+                    >
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>
+                        File Size
+                    </span>
+
+                    <strong
+                        id="fileSize"
+                    >
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span>
+                        Last Modified
+                    </span>
+
+                    <strong
+                        id="fileDate"
+                    >
+                        -
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button
+                    class="green"
+                    onclick="downloadFile()"
+                >
+                    📥 Download Copy
+                </button>
+
+
+                <button
+                    class="purple"
+                    onclick="copyFileName()"
+                >
+                    📋 Copy File Name
+                </button>
+
+
+                <button
+                    class="red"
+                    onclick="clearFile()"
+                >
+                    🗑️ Clear
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PREVIEW -->
+
+        <section
+            class="preview"
+            id="preview"
+        >
+
+            <h2>
+                👀 File Preview
+            </h2>
+
+
+            <div class="preview-box">
+
+                <div
+                    id="textPreview"
+                ></div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- RESULT -->
+
+    <div
+        class="result"
+        id="result"
+    >
+
+        <p
+            id="resultText"
+        ></p>
+
+    </div>
+
+
+</div>
+
+
+<a
+    href="index.html"
+    class="back"
+>
+    ← Back to VibeKit
+</a>
+
+
+</main>
+
+
+<footer>
+
+    Built by
+    <strong>Abdur Razzak</strong>
+    · 2026
+
+</footer>
+
+
+<!-- =================================================
+     PDF LIBRARIES
+================================================== -->
+
+<script src="/libs/pdf-lib/dist/pdf-lib.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+
+<script>
+
+
+// =====================================================
+// PDF.JS WORKER
+// =====================================================
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+
+// =====================================================
+// PDF MERGE
+// =====================================================
+
+let selectedPDFs = [];
+
+
+document
+    .getElementById("pdfInput")
+    .addEventListener(
+        "change",
+        function() {
+
+            const file =
+                this.files[0];
+
+
+            if (!file) {
+                return;
+            }
+
+
+            if (
+                file.type !==
+                "application/pdf"
+            ) {
+
+                alert(
+                    "Please select a PDF file."
+                );
+
+                this.value = "";
+
+                return;
+            }
+
+
+            const duplicate =
+                selectedPDFs.some(
+                    pdf =>
+                        pdf.name === file.name &&
+                        pdf.size === file.size
+                );
+
+
+            if (duplicate) {
+
+                alert(
+                    "This PDF is already added."
+                );
+
+                this.value = "";
+
+                return;
+            }
+
+
+            selectedPDFs.push(file);
+
+
+            renderPDFList();
+
+
+            this.value = "";
+
+        }
+    );
+
+
+function renderPDFList() {
+
+    const list =
+        document.getElementById(
+            "pdfList"
+        );
+
+
+    list.innerHTML = "";
+
+
+    if (
+        selectedPDFs.length === 0
+    ) {
+
+        list.style.display =
+            "none";
+
+        return;
+    }
+
+
+    list.style.display =
+        "block";
+
+
+    const count =
+        document.createElement(
+            "div"
+        );
+
+
+    count.className =
+        "pdf-count";
+
+
+    count.textContent =
+        `${selectedPDFs.length} PDF file(s) added`;
+
+
+    list.appendChild(count);
+
+
+    selectedPDFs.forEach(
+        (file, index) => {
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "pdf-item";
+
+
+            const name =
+                document.createElement(
+                    "span"
+                );
+
+
+            name.className =
+                "pdf-name";
+
+
+            name.textContent =
+                `${index + 1}. ${file.name}`;
+
+
+            const remove =
+                document.createElement(
+                    "button"
+                );
+
+
+            remove.className =
+                "remove-pdf";
+
+
+            remove.textContent =
+                "✕ Remove";
+
+
+            remove.onclick =
+                function() {
+
+                    selectedPDFs.splice(
+                        index,
+                        1
+                    );
+
+
+                    renderPDFList();
+
+                };
+
+
+            item.appendChild(name);
+
+            item.appendChild(remove);
+
+            list.appendChild(item);
+
+        }
+    );
+
+}
+
+
+async function mergePDFs() {
+
+    if (
+        selectedPDFs.length < 2
+    ) {
+
+        alert(
+            "Please add at least 2 PDF files."
+        );
+
+        return;
+    }
+
+
+    try {
+
+        const mergedPdf =
+            await PDFLib.PDFDocument.create();
+
+
+        for (
+            const file of selectedPDFs
+        ) {
+
+            const arrayBuffer =
+                await file.arrayBuffer();
+
+
+            const pdf =
+                await PDFLib.PDFDocument.load(
+                    arrayBuffer
+                );
+
+
+            const pages =
+                await mergedPdf.copyPages(
+                    pdf,
+                    pdf.getPageIndices()
+                );
+
+
+            pages.forEach(
+                page => {
+                    mergedPdf.addPage(
+                        page
+                    );
+                }
+            );
+
+        }
+
+
+        const bytes =
+            await mergedPdf.save();
+
+
+        const blob =
+            new Blob(
+                [bytes],
+                {
+                    type:
+                        "application/pdf"
+                }
+            );
+
+
+        const url =
+            URL.createObjectURL(blob);
+
+
+        const link =
+            document.createElement("a");
+
+
+        link.href =
+            url;
+
+
+        link.download =
+            "VibeKit-Merged.pdf";
+
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        document.body.removeChild(link);
+
+
+        URL.revokeObjectURL(url);
+
+
+        showResult(
+            "✅ PDFs merged successfully!"
+        );
+
+    }
+
+
+    catch (error) {
+
+        console.error(error);
+
+
+        showResult(
+            "❌ PDF merge failed."
+        );
+
+    }
+
+}
+
+
+function clearPDFs() {
+
+    selectedPDFs = [];
+
+
+    document
+        .getElementById("pdfInput")
+        .value = "";
+
+
+    renderPDFList();
+
+
+    showResult(
+        "🗑️ PDF selection cleared."
+    );
+
+}
+
+
+// =====================================================
+// PDF → TEXT
+// =====================================================
+
+document
+    .getElementById("pdfTextInput")
+    .addEventListener(
+        "change",
+        extractPDFText
+    );
+
+
+async function extractPDFText() {
+
+    const input =
+        document.getElementById(
+            "pdfTextInput"
+        );
+
+
+    const file =
+        input.files[0];
+
+
+    if (!file) {
+        return;
+    }
+
+
+    if (
+        file.type !==
+        "application/pdf"
+    ) {
+
+        alert(
+            "Please select a PDF file."
+        );
+
+        input.value = "";
+
+        return;
+    }
+
+
+    const result =
+        document.getElementById(
+            "pdfTextResult"
+        );
+
+
+    const status =
+        document.getElementById(
+            "pageStatus"
+        );
+
+
+    const output =
+        document.getElementById(
+            "extractedText"
+        );
+
+
+    result.style.display =
+        "block";
+
+
+    output.value = "";
+
+
+    status.textContent =
+        "⏳ Extracting text from PDF...";
+
+
+    try {
+
+        const arrayBuffer =
+            await file.arrayBuffer();
+
+
+        const pdf =
+            await pdfjsLib
+                .getDocument({
+                    data:
+                        arrayBuffer
+                })
+                .promise;
+
+
+        let fullText = "";
+
+
+        for (
+            let pageNumber = 1;
+            pageNumber <= pdf.numPages;
+            pageNumber++
+        ) {
+
+            status.textContent =
+                `⏳ Reading page ${pageNumber} of ${pdf.numPages}...`;
+
+
+            const page =
+                await pdf.getPage(
+                    pageNumber
+                );
+
+
+            const content =
+                await page.getTextContent();
+
+
+            const pageText =
+                content.items
+                    .map(
+                        item =>
+                            item.str
+                    )
+                    .join(" ");
+
+
+            fullText +=
+                `\n\n--- Page ${pageNumber} ---\n\n`;
+
+
+            fullText +=
+                pageText;
+
+        }
+
+
+        output.value =
+            fullText.trim();
+
+
+        status.textContent =
+            `✅ Extracted text from ${pdf.numPages} page(s).`;
+
+
+        showResult(
+            "✅ PDF text extracted successfully!"
+        );
+
+    }
+
+
+    catch (error) {
+
+        console.error(error);
+
+
+        status.textContent =
+            "❌ Could not extract text from this PDF.";
+
+
+        showResult(
+            "❌ PDF text extraction failed."
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// COPY EXTRACTED TEXT
+// =====================================================
+
+async function copyExtractedText() {
+
+    const text =
+        document.getElementById(
+            "extractedText"
+        ).value;
+
+
+    if (!text) {
+
+        alert(
+            "No extracted text available."
+        );
+
+        return;
+    }
+
+
+    try {
+
+        await navigator.clipboard.writeText(
+            text
+        );
+
+
+        showResult(
+            "📋 Extracted text copied!"
+        );
+
+    }
+
+
+    catch {
+
+        alert(
+            "Copy failed. Please select and copy the text manually."
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// DOWNLOAD TEXT
+// =====================================================
+
+function downloadText() {
+
+    const text =
+        document.getElementById(
+            "extractedText"
+        ).value;
+
+
+    if (!text) {
+
+        alert(
+            "No extracted text available."
+        );
+
+        return;
+    }
+
+
+    const blob =
+        new Blob(
+            [text],
+            {
+                type:
+                    "text/plain"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+
+    const link =
+        document.createElement(
+            "a"
+        );
+
+
+    link.href =
+        url;
+
+
+    link.download =
+        "VibeKit-Extracted-Text.txt";
+
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+
+    URL.revokeObjectURL(url);
+
+
+    showResult(
+        "📥 Text file downloaded!"
+    );
+
+}
+
+
+// =====================================================
+// CLEAR PDF TEXT
+// =====================================================
+
+function clearPDFText() {
+
+    document
+        .getElementById(
+            "pdfTextInput"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "extractedText"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "pdfTextResult"
+        )
+        .style.display =
+        "none";
+
+
+    showResult(
+        "🗑️ PDF text cleared."
+    );
+
+}
+
+
+// =====================================================
+// GENERAL FILE TOOL
+// =====================================================
+
+let selectedFile = null;
+
+
+document
+    .getElementById("fileInput")
+    .addEventListener(
+        "change",
+        function(event) {
+
+            const file =
+                event.target.files[0];
+
+
+            if (!file) {
+                return;
+            }
+
+
+            selectedFile =
+                file;
+
+
+            document
+                .getElementById(
+                    "fileInfo"
+                )
+                .style.display =
+                "block";
+
+
+            document
+                .getElementById(
+                    "fileName"
+                )
+                .textContent =
+                file.name;
+
+
+            document
+                .getElementById(
+                    "fileType"
+                )
+                .textContent =
+                file.type ||
+                "Unknown";
+
+
+            document
+                .getElementById(
+                    "fileSize"
+                )
+                .textContent =
+                formatFileSize(
+                    file.size
+                );
+
+
+            document
+                .getElementById(
+                    "fileDate"
+                )
+                .textContent =
+                new Date(
+                    file.lastModified
+                ).toLocaleString();
+
+
+            showPreview(file);
+
+
+            showResult(
+                "✅ File loaded successfully."
+            );
+
+        }
+    );
+
+
+function formatFileSize(bytes) {
+
+    if (
+        bytes === 0
+    ) {
+
+        return "0 Bytes";
+
+    }
+
+
+    const units = [
+        "Bytes",
+        "KB",
+        "MB",
+        "GB"
+    ];
+
+
+    const index =
+        Math.floor(
+            Math.log(bytes) /
+            Math.log(1024)
+        );
+
+
+    return (
+        parseFloat(
+            (
+                bytes /
+                Math.pow(
+                    1024,
+                    index
+                )
+            ).toFixed(2)
+        )
+        +
+        " " +
+        units[index]
+    );
+
+}
+
+
+function showPreview(file) {
+
+    const preview =
+        document.getElementById(
+            "preview"
+        );
+
+
+    const textPreview =
+        document.getElementById(
+            "textPreview"
+        );
+
+
+    const extension =
+        file.name
+            .split(".")
+            .pop()
+            .toLowerCase();
+
+
+    const textFiles = [
+        "txt",
+        "csv",
+        "json",
+        "html",
+        "css",
+        "js",
+        "md",
+        "xml"
+    ];
+
+
+    if (
+        textFiles.includes(
+            extension
+        )
+    ) {
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            function(event) {
+
+                textPreview.textContent =
+                    event.target.result;
+
+
+                preview.style.display =
+                    "block";
+
+            };
+
+
+        reader.readAsText(
+            file
+        );
+
+    }
+
+
+    else {
+
+        textPreview.textContent =
+            "Preview is available for text-based files such as TXT, CSV, JSON, HTML, CSS and JS.";
+
+
+        preview.style.display =
+            "block";
+
+    }
+
+}
+
+
+function downloadFile() {
+
+    if (!selectedFile) {
+
+        alert(
+            "Please select a file first."
+        );
+
+        return;
+    }
+
+
+    const url =
+        URL.createObjectURL(
+            selectedFile
+        );
+
+
+    const link =
+        document.createElement(
+            "a"
+        );
+
+
+    link.href =
+        url;
+
+
+    link.download =
+        selectedFile.name;
+
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+
+    URL.revokeObjectURL(url);
+
+
+    showResult(
+        "📥 File downloaded successfully."
+    );
+
+}
+
+
+async function copyFileName() {
+
+    if (!selectedFile) {
+
+        alert(
+            "Please select a file first."
+        );
+
+        return;
+    }
+
+
+    try {
+
+        await navigator.clipboard.writeText(
+            selectedFile.name
+        );
+
+
+        showResult(
+            "📋 File name copied!"
+        );
+
+    }
+
+
+    catch {
+
+        alert(
+            "Copy failed."
+        );
+
+    }
+
+}
+
+
+function clearFile() {
+
+    selectedFile =
+        null;
+
+
+    document
+        .getElementById(
+            "fileInput"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "fileInfo"
+        )
+        .style.display =
+        "none";
+
+
+    document
+        .getElementById(
+            "preview"
+        )
+        .style.display =
+        "none";
+
+
+    document
+        .getElementById(
+            "result"
+        )
+        .style.display =
+        "none";
+
+}
+
+
+// =====================================================
+// RESULT
+// =====================================================
+
+function showResult(message) {
+
+    document
+        .getElementById(
+            "resultText"
+        )
+        .textContent =
+        message;
+
+
+    document
+        .getElementById(
+            "result"
+        )
+        .style.display =
+        "block";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

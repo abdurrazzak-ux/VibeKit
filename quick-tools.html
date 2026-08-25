@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quick Tools - VibeKit</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #071a45, #0645b5, #111d55);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        header h1 {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        header h1 span {
+            color: #60a5fa;
+        }
+
+        header p {
+            font-size: 18px;
+            color: #cbd5e1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 20px auto 70px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .tool-card {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .tool-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .tool-card h2 {
+            margin-bottom: 8px;
+        }
+
+        .tool-card p {
+            color: #94a3b8;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            background: #020617;
+            color: white;
+            outline: none;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #60a5fa;
+        }
+
+        .two-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            background: #2563eb;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            background: #3b82f6;
+        }
+
+        .green {
+            background: #16a34a;
+        }
+
+        .green:hover {
+            background: #22c55e;
+        }
+
+        .orange {
+            background: #ea580c;
+        }
+
+        .orange:hover {
+            background: #f97316;
+        }
+
+        .purple {
+            background: #7c3aed;
+        }
+
+        .purple:hover {
+            background: #8b5cf6;
+        }
+
+        .pink {
+            background: #db2777;
+        }
+
+        .pink:hover {
+            background: #ec4899;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 14px;
+            background: #020617;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #e2e8f0;
+            min-height: 45px;
+            word-break: break-word;
+        }
+
+        .qr-result {
+            display: none;
+            margin-top: 18px;
+            text-align: center;
+            background: #020617;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        #qrImage {
+            width: 220px;
+            height: 220px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px auto 18px;
+            display: block;
+        }
+
+        .qr-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 800px) {
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 38px;
+            }
+
+            .two-inputs {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>⚡ Quick <span>Tools</span></h1>
+
+    <p>
+        Simple everyday tools — fast, useful and easy.
+    </p>
+
+</header>
+
+
+<main class="container">
+
+
+<div class="tools-grid">
+
+
+<!-- CALCULATOR -->
+
+<div class="tool-card">
+
+    <div class="tool-icon">🧮</div>
+
+    <h2>Calculator</h2>
+
+    <p>
+        Perform quick mathematical calculations.
+    </p>
+
+    <input
+        type="text"
+        id="calcInput"
+        placeholder="Example: 25+51-51"
+    >
+
+    <button onclick="calculate()">
+        Calculate
+    </button>
+
+    <div class="result" id="calcResult">
+        Result:
+    </div>
+
+</div>
+
+
+
+<!-- PERCENTAGE -->
+
+<div class="tool-card">
+
+    <div class="tool-icon">📊</div>
+
+    <h2>Percentage Calculator</h2>
+
+    <p>
+        Calculate percentage quickly.
+    </p>
+
+    <input
+        type="number"
+        id="percentageValue"
+        placeholder="Value"
+    >
+
+    <input
+        type="number"
+        id="percentageTotal"
+        placeholder="Total"
+    >
+
+    <button
+        class="green"
+        onclick="calculatePercentage()"
+    >
+        Calculate %
+    </button>
+
+    <div class="result" id="percentageResult">
+        Result:
+    </div>
+
+</div>
+
+
+
+<!-- PASSWORD -->
+
+<div class="tool-card">
+
+    <div class="tool-icon">🔐</div>
+
+    <h2>Password Generator</h2>
+
+    <p>
+        Generate a random secure password.
+    </p>
+
+    <input
+        type="number"
+        id="passwordLength"
+        value="16"
+        min="4"
+        max="100"
+        placeholder="Password length"
+    >
+
+    <button onclick="generatePassword()">
+        Generate Password
+    </button>
+
+    <div
+        class="result"
+        id="passwordResult"
+    >
+        Password:
+    </div>
+
+    <br>
+
+    <button
+        class="green"
+        onclick="copyPassword()"
+    >
+        📋 Copy Password
+    </button>
+
+</div>
+
+
+
+<!-- RANDOM NUMBER -->
+
+<div class="tool-card">
+
+    <div class="tool-icon">🎲</div>
+
+    <h2>Random Number</h2>
+
+    <p>
+        Generate a random number between two values.
+    </p>
+
+    <div class="two-inputs">
+
+        <input
+            type="number"
+            id="randomMin"
+            value="1"
+            placeholder="Minimum"
+        >
+
+        <input
+            type="number"
+            id="randomMax"
+            value="100"
+            placeholder="Maximum"
+        >
+
+    </div>
+
+    <button
+        class="orange"
+        onclick="generateRandom()"
+    >
+        Generate
+    </button>
+
+    <div
+        class="result"
+        id="randomResult"
+    >
+        Random number:
+    </div>
+
+</div>
+
+
+
+<!-- QR CODE -->
+
+<div class="tool-card">
+
+    <div class="tool-icon">📱</div>
+
+    <h2>QR Code Generator</h2>
+
+    <p>
+        Create a QR code from text, links or any information.
+    </p>
+
+    <textarea
+        id="qrInput"
+        rows="4"
+        placeholder="Enter text or website URL..."
+    ></textarea>
+
+    <button
+        class="purple"
+        onclick="generateQR()"
+    >
+        Generate QR Code
+    </button>
+
+
+    <div
+        class="qr-result"
+        id="qrResult"
+    >
+
+        <img
+            id="qrImage"
+            alt="Generated QR Code"
+        >
+
+        <div class="qr-buttons">
+
+            <button
+                class="green"
+                onclick="downloadQR()"
+            >
+                📥 Download QR
+            </button>
+
+            <button
+                class="pink"
+                onclick="clearQR()"
+            >
+                🗑️ Clear
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+<a
+    href="index.html"
+    class="back"
+>
+    ← Back to VibeKit
+</a>
+
+
+</main>
+
+
+<footer>
+
+    Built by <strong>Abdur Razzak</strong> · 2026
+
+</footer>
+
+
+
+<script>
+
+
+/* =========================
+   CALCULATOR
+========================= */
+
+function calculate() {
+
+    const input =
+        document.getElementById("calcInput").value.trim();
+
+    const result =
+        document.getElementById("calcResult");
+
+
+    if (!input) {
+
+        result.textContent =
+            "Please enter a calculation.";
+
+        return;
+
+    }
+
+
+    try {
+
+        if (!/^[0-9+\-*/().%\s]+$/.test(input)) {
+
+            throw new Error();
+
+        }
+
+
+        const answer =
+            Function(
+                '"use strict"; return (' + input + ')'
+            )();
+
+
+        if (!Number.isFinite(answer)) {
+
+            throw new Error();
+
+        }
+
+
+        result.textContent =
+            "Result: " + answer;
+
+    }
+
+    catch {
+
+        result.textContent =
+            "Invalid calculation.";
+
+    }
+
+}
+
+
+
+/* =========================
+   PERCENTAGE
+========================= */
+
+function calculatePercentage() {
+
+    const value =
+        parseFloat(
+            document.getElementById("percentageValue").value
+        );
+
+    const total =
+        parseFloat(
+            document.getElementById("percentageTotal").value
+        );
+
+    const result =
+        document.getElementById("percentageResult");
+
+
+    if (
+        isNaN(value) ||
+        isNaN(total) ||
+        total === 0
+    ) {
+
+        result.textContent =
+            "Please enter valid values.";
+
+        return;
+
+    }
+
+
+    const percentage =
+        (value / total) * 100;
+
+
+    result.textContent =
+        "Result: " +
+        percentage.toFixed(2) +
+        "%";
+
+}
+
+
+
+/* =========================
+   PASSWORD GENERATOR
+========================= */
+
+function generatePassword() {
+
+    let length =
+        parseInt(
+            document.getElementById("passwordLength").value
+        );
+
+
+    if (
+        isNaN(length) ||
+        length < 4
+    ) {
+
+        length = 16;
+
+    }
+
+
+    if (length > 100) {
+
+        length = 100;
+
+    }
+
+
+    const characters =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+        "abcdefghijklmnopqrstuvwxyz" +
+        "0123456789" +
+        "!@#$%^&*()_+-=[]{}";
+
+
+    let password = "";
+
+
+    const randomValues =
+        new Uint32Array(length);
+
+
+    crypto.getRandomValues(randomValues);
+
+
+    for (let i = 0; i < length; i++) {
+
+        password +=
+            characters[
+                randomValues[i] %
+                characters.length
+            ];
+
+    }
+
+
+    document.getElementById(
+        "passwordResult"
+    ).textContent =
+        "Password: " + password;
+
+}
+
+
+
+async function copyPassword() {
+
+    const text =
+        document.getElementById(
+            "passwordResult"
+        ).textContent.replace(
+            "Password: ",
+            ""
+        );
+
+
+    if (
+        !text ||
+        text === "Password:"
+    ) {
+
+        alert(
+            "Generate a password first."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        alert(
+            "Password copied!"
+        );
+
+    }
+
+    catch {
+
+        alert(
+            "Copy failed."
+        );
+
+    }
+
+}
+
+
+
+/* =========================
+   RANDOM NUMBER
+========================= */
+
+function generateRandom() {
+
+    const min =
+        parseInt(
+            document.getElementById("randomMin").value
+        );
+
+    const max =
+        parseInt(
+            document.getElementById("randomMax").value
+        );
+
+    const result =
+        document.getElementById("randomResult");
+
+
+    if (
+        isNaN(min) ||
+        isNaN(max)
+    ) {
+
+        result.textContent =
+            "Please enter both values.";
+
+        return;
+
+    }
+
+
+    if (min > max) {
+
+        result.textContent =
+            "Minimum cannot be greater than maximum.";
+
+        return;
+
+    }
+
+
+    const number =
+        Math.floor(
+            Math.random() *
+            (max - min + 1)
+        ) + min;
+
+
+    result.textContent =
+        "Random number: " + number;
+
+}
+
+
+
+/* =========================
+   QR CODE GENERATOR
+========================= */
+
+function generateQR() {
+
+    const text =
+        document.getElementById(
+            "qrInput"
+        ).value.trim();
+
+
+    const qrResult =
+        document.getElementById(
+            "qrResult"
+        );
+
+    const qrImage =
+        document.getElementById(
+            "qrImage"
+        );
+
+
+    if (!text) {
+
+        alert(
+            "Please enter text or a website URL."
+        );
+
+        return;
+
+    }
+
+
+    const encoded =
+        encodeURIComponent(text);
+
+
+    qrImage.src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=" +
+        encoded;
+
+
+    qrResult.style.display =
+        "block";
+
+}
+
+
+
+/* =========================
+   DOWNLOAD QR
+========================= */
+
+function downloadQR() {
+
+    const qrImage =
+        document.getElementById(
+            "qrImage"
+        );
+
+
+    if (!qrImage.src) {
+
+        return;
+
+    }
+
+
+    const link =
+        document.createElement("a");
+
+
+    link.href =
+        qrImage.src;
+
+    link.download =
+        "vibekit-qr-code.png";
+
+    link.target =
+        "_blank";
+
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+}
+
+
+
+/* =========================
+   CLEAR QR
+========================= */
+
+function clearQR() {
+
+    document.getElementById(
+        "qrInput"
+    ).value = "";
+
+
+    document.getElementById(
+        "qrResult"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "qrImage"
+    ).src = "";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

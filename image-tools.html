@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Image Tools - VibeKit</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #071a45, #0645b5, #111d55);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 25px;
+        }
+
+        header h1 {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        header h1 span {
+            color: #60a5fa;
+        }
+
+        header p {
+            font-size: 18px;
+            color: #cbd5e1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto 70px;
+        }
+
+        .tool-box {
+            background: #111827;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .upload-area {
+            border: 2px dashed #475569;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: #60a5fa;
+            background: rgba(96,165,250,0.05);
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .upload-area h2 {
+            margin-bottom: 8px;
+        }
+
+        .upload-area p {
+            color: #94a3b8;
+        }
+
+        .preview {
+            display: none;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .preview img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .controls {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .controls h2 {
+            margin-bottom: 20px;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .control {
+            background: #0f172a;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .control label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .control input,
+        .control select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #020617;
+            color: white;
+            outline: none;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            background: #2563eb;
+        }
+
+        button:hover {
+            background: #3b82f6;
+        }
+
+        .compress {
+            background: #7c3aed;
+        }
+
+        .compress:hover {
+            background: #8b5cf6;
+        }
+
+        .download {
+            background: #16a34a;
+        }
+
+        .download:hover {
+            background: #22c55e;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            background: #020617;
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .result p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #cbd5e1;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            header h1 {
+                font-size: 38px;
+            }
+
+            .control-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>🖼️ Image <span>Tools</span></h1>
+
+    <p>
+        Resize, compress and convert your images easily.
+    </p>
+
+</header>
+
+
+<main class="container">
+
+    <div class="tool-box">
+
+        <label class="upload-area">
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+            >
+
+            <div class="upload-icon">📁</div>
+
+            <h2>Choose an Image</h2>
+
+            <p>
+                Click here to upload JPG, PNG, WEBP and other images.
+            </p>
+
+        </label>
+
+
+        <div class="preview" id="preview">
+
+            <h2>Preview</h2>
+
+            <br>
+
+            <img id="previewImage">
+
+        </div>
+
+
+        <div class="controls" id="controls">
+
+            <h2>⚙️ Image Settings</h2>
+
+            <div class="control-grid">
+
+                <div class="control">
+
+                    <label for="width">
+                        Width (px)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="width"
+                        placeholder="Example: 1200"
+                    >
+
+                </div>
+
+
+                <div class="control">
+
+                    <label for="height">
+                        Height (px)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="height"
+                        placeholder="Example: 800"
+                    >
+
+                </div>
+
+
+                <div class="control">
+
+                    <label for="format">
+                        Output Format
+                    </label>
+
+                    <select id="format">
+
+                        <option value="image/jpeg">
+                            JPG
+                        </option>
+
+                        <option value="image/png">
+                            PNG
+                        </option>
+
+                        <option value="image/webp">
+                            WEBP
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="control">
+
+                    <label for="quality">
+                        Quality: <span id="qualityValue">80</span>%
+                    </label>
+
+                    <input
+                        type="range"
+                        id="quality"
+                        min="10"
+                        max="100"
+                        value="80"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button onclick="resizeImage()">
+                    📐 Resize Image
+                </button>
+
+                <button
+                    class="compress"
+                    onclick="compressImage()"
+                >
+                    🗜️ Compress Image
+                </button>
+
+                <button
+                    class="download"
+                    onclick="downloadImage()"
+                >
+                    📥 Download
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="result" id="result">
+
+            <p id="resultText"></p>
+
+        </div>
+
+    </div>
+
+
+    <a href="index.html" class="back">
+        ← Back to VibeKit
+    </a>
+
+</main>
+
+
+<footer>
+    Built by <strong>Abdur Razzak</strong> · 2026
+</footer>
+
+
+<script>
+
+let originalImage = null;
+let processedImage = null;
+
+
+/* IMAGE UPLOAD */
+
+document
+    .getElementById("imageInput")
+    .addEventListener("change", function(event) {
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            originalImage = new Image();
+
+            originalImage.onload = function() {
+
+                document.getElementById("previewImage").src =
+                    e.target.result;
+
+                document.getElementById("preview").style.display =
+                    "block";
+
+                document.getElementById("controls").style.display =
+                    "block";
+
+                document.getElementById("width").value =
+                    originalImage.width;
+
+                document.getElementById("height").value =
+                    originalImage.height;
+
+                showResult(
+                    `Original size: ${originalImage.width} × ${originalImage.height}px`
+                );
+
+            };
+
+            originalImage.src = e.target.result;
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+
+/* QUALITY SLIDER */
+
+document
+    .getElementById("quality")
+    .addEventListener("input", function() {
+
+        document.getElementById("qualityValue").textContent =
+            this.value;
+
+    });
+
+
+/* CREATE IMAGE */
+
+function createImage() {
+
+    if (!originalImage) {
+
+        alert("Please upload an image first.");
+
+        return null;
+    }
+
+
+    let width =
+        parseInt(document.getElementById("width").value);
+
+    let height =
+        parseInt(document.getElementById("height").value);
+
+
+    if (!width || !height) {
+
+        alert("Please enter valid width and height.");
+
+        return null;
+    }
+
+
+    const canvas =
+        document.createElement("canvas");
+
+    canvas.width = width;
+    canvas.height = height;
+
+
+    const ctx =
+        canvas.getContext("2d");
+
+
+    ctx.drawImage(
+        originalImage,
+        0,
+        0,
+        width,
+        height
+    );
+
+
+    const format =
+        document.getElementById("format").value;
+
+    const quality =
+        parseInt(document.getElementById("quality").value) / 100;
+
+
+    processedImage =
+        canvas.toDataURL(format, quality);
+
+
+    return processedImage;
+
+}
+
+
+/* RESIZE */
+
+function resizeImage() {
+
+    const result =
+        createImage();
+
+    if (!result) return;
+
+    showResult(
+        "✅ Image resized successfully."
+    );
+
+}
+
+
+/* COMPRESS */
+
+function compressImage() {
+
+    const result =
+        createImage();
+
+    if (!result) return;
+
+    showResult(
+        "🗜️ Image compressed successfully. You can now download it."
+    );
+
+}
+
+
+/* DOWNLOAD */
+
+function downloadImage() {
+
+    if (!processedImage) {
+
+        processedImage =
+            createImage();
+
+        if (!processedImage) return;
+
+    }
+
+
+    const format =
+        document.getElementById("format").value;
+
+
+    let extension = "jpg";
+
+    if (format === "image/png") {
+        extension = "png";
+    }
+
+    if (format === "image/webp") {
+        extension = "webp";
+    }
+
+
+    const link =
+        document.createElement("a");
+
+    link.href =
+        processedImage;
+
+    link.download =
+        `vibekit-image.${extension}`;
+
+    link.click();
+
+
+    showResult(
+        "📥 Image downloaded successfully."
+    );
+
+}
+
+
+/* RESULT */
+
+function showResult(message) {
+
+    document.getElementById("resultText").textContent =
+        message;
+
+    document.getElementById("result").style.display =
+        "block";
+
+}
+
+</script>
+
+</body>
+
+</html>

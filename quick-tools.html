@@ -402,43 +402,123 @@
 
 </div>
 
-
-
-<!-- QR CODE -->
-
+<!-- QR CODE GENERATOR -->
 <div class="tool-card">
 
     <div class="tool-icon">📱</div>
 
     <h2>QR Code Generator</h2>
 
-    <p>
-        Create a QR code from text, links or any information.
-    </p>
+    <p>Create QR codes from text, links or images.</p>
 
-    <textarea
-        id="qrInput"
-        rows="4"
-        placeholder="Enter text or website URL..."
-    ></textarea>
+    <div style="margin-top:20px;">
 
-    <button
-        class="purple"
-        onclick="generateQR()"
+        <h3>🔗 Text / Link</h3>
+
+        <textarea
+            id="qrInput"
+            rows="4"
+            placeholder="Enter text or website URL..."
+        ></textarea>
+
+        <button
+            class="purple"
+            onclick="generateQR()"
+        >
+            Generate QR Code
+        </button>
+
+    </div>
+
+    <div
+        style="
+            margin-top:25px;
+            padding-top:25px;
+            border-top:1px solid #334155;
+        "
     >
-        Generate QR Code
-    </button>
 
+        <h3>🖼️ Image to QR</h3>
+
+        <p>
+            Upload an image and create a QR code that opens the image.
+        </p>
+
+        <input
+            type="file"
+            id="qrImageFile"
+            accept="image/*"
+            style="
+                display:block;
+                width:100%;
+                padding:12px;
+                margin:15px 0;
+                background:#020617;
+                border:1px solid #475569;
+                border-radius:10px;
+                color:white;
+                cursor:pointer;
+            "
+        >
+
+        <div
+            id="qrUploadPreview"
+            style="
+                display:none;
+                text-align:center;
+                margin:15px 0;
+            "
+        >
+            <img
+                id="qrPreviewImage"
+                alt="Selected image"
+                style="
+                    max-width:220px;
+                    max-height:220px;
+                    border-radius:12px;
+                "
+            >
+        </div>
+
+        <button
+            class="green"
+            id="uploadImageQRButton"
+            onclick="uploadImageAndGenerateQR()"
+        >
+            🖼️ Upload Image & Generate QR
+        </button>
+
+        <div
+            id="qrUploadStatus"
+            class="result"
+            style="display:none;"
+        ></div>
+
+    </div>
 
     <div
         class="qr-result"
         id="qrResult"
+        style="display:none;"
     >
 
         <img
             id="qrImage"
             alt="Generated QR Code"
         >
+
+        <div
+            id="qrImageUrl"
+            style="
+                display:none;
+                margin:10px 0 15px;
+                padding:10px;
+                background:#0f172a;
+                border-radius:8px;
+                font-size:12px;
+                word-break:break-all;
+            "
+        ></div>
 
         <div class="qr-buttons">
 
@@ -459,9 +539,6 @@
         </div>
 
     </div>
-
-</div>
-
 
 </div>
 
@@ -770,50 +847,221 @@ function generateRandom() {
    QR CODE GENERATOR
 ========================= */
 
+const CLOUDINARY_CLOUD_NAME = "qpkdrooe";
+const CLOUDINARY_UPLOAD_PRESET = "vibekit_qr_images";
+
+
 function generateQR() {
 
-    const text =
-        document.getElementById(
-            "qrInput"
-        ).value.trim();
-
-
-    const qrResult =
-        document.getElementById(
-            "qrResult"
-        );
-
-    const qrImage =
-        document.getElementById(
-            "qrImage"
-        );
-
+    const text = document
+        .getElementById("qrInput")
+        .value
+        .trim();
 
     if (!text) {
-
-        alert(
-            "Please enter text or a website URL."
-        );
-
+        alert("Please enter text or a website URL.");
         return;
-
     }
 
+    const encoded = encodeURIComponent(text);
 
-    const encoded =
-        encodeURIComponent(text);
-
+    const qrImage = document.getElementById("qrImage");
 
     qrImage.src =
         "https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=" +
         encoded;
 
+    document.getElementById("qrImageUrl").style.display = "none";
 
-    qrResult.style.display =
-        "block";
-
+    document.getElementById("qrResult").style.display = "block";
 }
 
+
+/* =========================
+   IMAGE PREVIEW
+========================= */
+
+document
+    .getElementById("qrImageFile")
+    .addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        const previewBox =
+            document.getElementById("qrUploadPreview");
+
+        const previewImage =
+            document.getElementById("qrPreviewImage");
+
+        if (!file) {
+            previewBox.style.display = "none";
+            previewImage.src = "";
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            alert("Image must be smaller than 10 MB.");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            previewImage.src = event.target.result;
+
+            previewBox.style.display = "block";
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+
+/* =========================
+   IMAGE → CLOUDINARY → QR
+========================= */
+
+async function uploadImageAndGenerateQR() {
+
+    const fileInput =
+        document.getElementById("qrImageFile");
+
+    const status =
+        document.getElementById("qrUploadStatus");
+
+    const button =
+        document.getElementById("uploadImageQRButton");
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please choose an image first.");
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        alert("Image must be smaller than 10 MB.");
+        return;
+    }
+
+    try {
+
+        button.disabled = true;
+        button.textContent = "⏳ Uploading...";
+
+        status.style.display = "block";
+        status.textContent = "Uploading image...";
+
+
+        const formData = new FormData();
+
+        formData.append("file", file);
+
+        formData.append(
+            "upload_preset",
+            CLOUDINARY_UPLOAD_PRESET
+        );
+
+
+        const uploadURL =
+            "https://api.cloudinary.com/v1_1/" +
+            CLOUDINARY_CLOUD_NAME +
+            "/image/upload";
+
+
+        const response = await fetch(
+            uploadURL,
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+
+        if (!response.ok) {
+            throw new Error("Cloudinary upload failed.");
+        }
+
+
+        const data = await response.json();
+
+        const imageURL = data.secure_url;
+
+
+        if (!imageURL) {
+            throw new Error("Image URL not received.");
+        }
+
+
+        status.textContent =
+            "Image uploaded. Creating QR...";
+
+
+        const encodedURL =
+            encodeURIComponent(imageURL);
+
+
+        const qrImage =
+            document.getElementById("qrImage");
+
+
+        qrImage.src =
+            "https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=" +
+            encodedURL;
+
+
+        const qrImageUrl =
+            document.getElementById("qrImageUrl");
+
+
+        qrImageUrl.textContent = imageURL;
+
+        qrImageUrl.style.display = "block";
+
+
+        document.getElementById("qrResult")
+            .style.display = "block";
+
+
+        status.textContent =
+            "✅ QR code created successfully.";
+
+
+        button.disabled = false;
+
+        button.textContent =
+            "🖼️ Upload Image & Generate QR";
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        status.style.display = "block";
+
+        status.textContent =
+            "❌ Upload failed. Please try again.";
+
+        button.disabled = false;
+
+        button.textContent =
+            "🖼️ Upload Image & Generate QR";
+
+    }
+}
 
 
 /* =========================
@@ -823,40 +1071,29 @@ function generateQR() {
 function downloadQR() {
 
     const qrImage =
-        document.getElementById(
-            "qrImage"
-        );
-
+        document.getElementById("qrImage");
 
     if (!qrImage.src) {
-
+        alert("Generate a QR code first.");
         return;
-
     }
-
 
     const link =
         document.createElement("a");
 
-
-    link.href =
-        qrImage.src;
+    link.href = qrImage.src;
 
     link.download =
         "vibekit-qr-code.png";
 
-    link.target =
-        "_blank";
-
+    link.target = "_blank";
 
     document.body.appendChild(link);
 
     link.click();
 
     document.body.removeChild(link);
-
 }
-
 
 
 /* =========================
@@ -865,20 +1102,27 @@ function downloadQR() {
 
 function clearQR() {
 
-    document.getElementById(
-        "qrInput"
-    ).value = "";
+    document.getElementById("qrInput").value = "";
 
+    document.getElementById("qrImageFile").value = "";
 
-    document.getElementById(
-        "qrResult"
-    ).style.display = "none";
+    document.getElementById("qrResult")
+        .style.display = "none";
 
+    document.getElementById("qrUploadPreview")
+        .style.display = "none";
 
-    document.getElementById(
-        "qrImage"
-    ).src = "";
+    document.getElementById("qrUploadStatus")
+        .style.display = "none";
 
+    document.getElementById("qrImage").src = "";
+
+    document.getElementById("qrPreviewImage").src = "";
+
+    document.getElementById("qrImageUrl").textContent = "";
+
+    document.getElementById("qrImageUrl")
+        .style.display = "none";
 }
 
 
